@@ -41,14 +41,23 @@ export default function StudentCertificatesPage() {
             Students enrolled in dual-certification programs can verify their Delaware Digital University international credentials and transcripts on the official USA university verification desk.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <a
-            href="https://delawaredigitaluniversity.us/verify/"
+            href="https://skill.delawaredigitaluniversity.us/verification?_gl=1*rbdkxm*_ga*MTc4OTgwOTA3NS4xNzkwNzU5NTgx*_ga_E04Y3QCWGP*czE3OTUxNTQzNzYkbzckZzEkdDE3OTUxNTUwNTUkajQ5JGwwJGgw"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm whitespace-nowrap"
           >
-            <span>DDU Online Verification</span>
+            <span>Verify Credential (DDU)</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="https://skill.delawaredigitaluniversity.us/verification-lp?_gl=1*bfqlhw*_ga*MTc4OTgwOTA3NS4xNzkwNzU5NTgx*_ga_E04Y3QCWGP*czE3OTUxNTQzNzYkbzckZzEkdDE3OTUxNTUxNjkkajU3JGwwJGgw"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm whitespace-nowrap"
+          >
+            <span>Partner Verification</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>

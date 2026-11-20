@@ -408,8 +408,14 @@ export default async function HomePage() {
                   </Link>
                 </Button>
                 <Button asChild variant="outline" className="border-slate-700 bg-slate-900 text-slate-300 hover:text-white text-xs">
-                  <a href="https://delawaredigitaluniversity.us/verify/" target="_blank" rel="noopener noreferrer">
-                    Verify
+                  <a href="https://skill.delawaredigitaluniversity.us/verification?_gl=1*rbdkxm*_ga*MTc4OTgwOTA3NS4xNzkwNzU5NTgx*_ga_E04Y3QCWGP*czE3OTUxNTQzNzYkbzckZzEkdDE3OTUxNTUwNTUkajQ5JGwwJGgw" target="_blank" rel="noopener noreferrer">
+                    Verify Credential
+                    <ExternalLink className="w-3.5 h-3.5 ml-1" />
+                  </a>
+                </Button>
+                <Button asChild variant="outline" className="border-slate-700 bg-slate-900 text-slate-300 hover:text-white text-xs">
+                  <a href="https://skill.delawaredigitaluniversity.us/verification-lp?_gl=1*bfqlhw*_ga*MTc4OTgwOTA3NS4xNzkwNzU5NTgx*_ga_E04Y3QCWGP*czE3OTUxNTQzNzYkbzckZzEkdDE3OTUxNTUxNjkkajU3JGwwJGgw" target="_blank" rel="noopener noreferrer">
+                    Partner Verification
                     <ExternalLink className="w-3.5 h-3.5 ml-1" />
                   </a>
                 </Button>

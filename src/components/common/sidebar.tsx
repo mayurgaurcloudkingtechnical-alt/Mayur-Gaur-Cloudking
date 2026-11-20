@@ -96,6 +96,13 @@ export function Sidebar({ roleCode, isOpen, onClose }: SidebarProps) {
             external: true,
             badge: "USA",
           },
+          {
+            title: "DDU Partner Verification",
+            href: DDU_CONFIG.portals.partnerVerificationUrl,
+            icon: <ShieldCheck className="h-4 w-4" />,
+            external: true,
+            badge: "USA",
+          },
           { title: "Fees & Breakdown", href: "/student/fees", icon: <IndianRupee className="h-4 w-4" /> },
           { title: "Payment History", href: "/student/payments", icon: <CreditCard className="h-4 w-4" /> },
           { title: "Career & Placement", href: "/student/placements", icon: <Briefcase className="h-4 w-4" /> },

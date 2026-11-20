@@ -623,8 +623,13 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     </Link>
                   </Button>
                   <Button asChild variant="ghost" className="text-slate-400 hover:text-white text-xs h-8">
-                    <a href="https://delawaredigitaluniversity.us/verify/" target="_blank" rel="noopener noreferrer">
+                    <a href="https://skill.delawaredigitaluniversity.us/verification?_gl=1*rbdkxm*_ga*MTc4OTgwOTA3NS4xNzkwNzU5NTgx*_ga_E04Y3QCWGP*czE3OTUxNTQzNzYkbzckZzEkdDE3OTUxNTUwNTUkajQ5JGwwJGgw" target="_blank" rel="noopener noreferrer">
                       Verify Credential Desk
+                    </a>
+                  </Button>
+                  <Button asChild variant="ghost" className="text-slate-400 hover:text-white text-xs h-8">
+                    <a href="https://skill.delawaredigitaluniversity.us/verification-lp?_gl=1*bfqlhw*_ga*MTc4OTgwOTA3NS4xNzkwNzU5NTgx*_ga_E04Y3QCWGP*czE3OTUxNTQzNzYkbzckZzEkdDE3OTUxNTUxNjkkajU3JGwwJGgw" target="_blank" rel="noopener noreferrer">
+                      Partner Verification
                     </a>
                   </Button>
                 </div>

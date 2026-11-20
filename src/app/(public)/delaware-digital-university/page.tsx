@@ -119,6 +119,17 @@ export default async function DelawareDigitalUniversityPage() {
                 </a>
 
                 <a
+                  href={DDU_CONFIG.portals.partnerVerificationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-emerald-950/60 transition-all hover:scale-[1.02]"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>Partner Verification</span>
+                  <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                </a>
+
+                <a
                   href={DDU_CONFIG.portals.adminDashboardUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -529,7 +540,7 @@ export default async function DelawareDigitalUniversityPage() {
               </span>
               <h3 className="font-bold text-white text-base">Global Public Verification</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Employers worldwide can enter your certificate ID directly at delawaredigitaluniversity.us/verify to view tamper-proof authenticity.
+                Employers worldwide can verify student credentials and SoftLab partner status directly at skill.delawaredigitaluniversity.us/verification to view tamper-proof authenticity.
               </p>
             </div>
           </div>
@@ -557,7 +568,8 @@ export default async function DelawareDigitalUniversityPage() {
             <span>Delaware Reg #: <strong>7349298</strong></span>
             <span>Location: <strong>The Green, City of Dover, Delaware 19901, USA</strong></span>
             <span>Phone: <strong>+1 302 2138121</strong></span>
-            <span>Verification: <strong>delawaredigitaluniversity.us/verify/</strong></span>
+            <span>Credential Verification: <strong>skill.delawaredigitaluniversity.us/verification</strong></span>
+            <span>Partner Verification: <strong>skill.delawaredigitaluniversity.us/verification-lp</strong></span>
           </div>
         </div>
       </section>

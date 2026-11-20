@@ -52,12 +52,16 @@ export const DDU_CONFIG = {
 
   // Official Endpoints
   portals: {
-    // Official University Website
+    // Official University Website (Remains same)
     mainWebsiteUrl: "https://delawaredigitaluniversity.us/",
-    // SoftLab Administration & Management Desk
+    // SoftLab Administration & Management Desk (Remains same)
     adminDashboardUrl: "https://skill.delawaredigitaluniversity.us/dashboard",
     // Student & Employer Global Credential Verification
-    verificationUrl: "https://delawaredigitaluniversity.us/verify/",
+    verificationUrl:
+      "https://skill.delawaredigitaluniversity.us/verification?_gl=1*rbdkxm*_ga*MTc4OTgwOTA3NS4xNzkwNzU5NTgx*_ga_E04Y3QCWGP*czE3OTUxNTQzNzYkbzckZzEkdDE3OTUxNTUwNTUkajQ5JGwwJGgw",
+    // Official Partner Verification
+    partnerVerificationUrl:
+      "https://skill.delawaredigitaluniversity.us/verification-lp?_gl=1*bfqlhw*_ga*MTc4OTgwOTA3NS4xNzkwNzU5NTgx*_ga_E04Y3QCWGP*czE3OTUxNTQzNzYkbzckZzEkdDE3OTUxNTUxNjkkajU3JGwwJGgw",
     // TVET (Skill Development) Programs
     tvetSkillUrl: "https://delawaredigitaluniversity.us/tvetddu/",
   },
