@@ -1077,41 +1077,6 @@ export class CrmApplicationService {
         },
       });
 
-      // 9. Dispatch Verified 3-Email Admission Workflow + WhatsApp + Management Hierarchy
-      try {
-        await StudentAdmissionNotificationService.sendStudentAdmissionAndCredentialsNotification({
-          studentName: input.applicantName.trim(),
-          studentEmail: cleanEmail,
-          studentPhone: cleanPhone,
-          studentId: studentProfile.studentId,
-          admissionNumber: application.applicationNumber,
-          courseTitle: isUniversity ? `${course.title} (Dr. Preeti Global University)` : course.title,
-          specialization: univSpec || course.specialization,
-          providerName: isUniversity ? (univName || "Dr. Preeti Global University") : "SoftLab Global",
-          temporaryPassword: tempPassword,
-          loginEmail: cleanEmail,
-          counselorName: `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.email,
-          counselorPhone: input.applicantPhone,
-          createdById: user.id,
-          leadId,
-        });
-      } catch (e) {
-        console.error("[StudentAdmissionNotification Error]", e);
-      }
-
-      if (paidPaise > 0 && receiptNumber) {
-        EmailService.sendFeeReceipt({
-          to: cleanEmail,
-          studentName: input.applicantName.trim(),
-          studentId: studentProfile.studentId,
-          receiptNumber,
-          amountPaidPaise: paidPaise,
-          pendingAmountPaise: pendingPaise,
-          paymentMethod: input.paymentMethod || "CASH",
-          courseName: isUniversity ? `${course.title} (Dr. Preeti Global University)` : course.title,
-        }).catch((e) => console.error("[Fee Receipt Email Error]", e));
-      }
-
       return {
         success: true,
         id: application.id,
@@ -1150,6 +1115,41 @@ export class CrmApplicationService {
         universityFee: univFee,
       };
     }, { maxWait: 15000, timeout: 30000 });
+
+    // 9. Dispatch Verified 3-Email Admission Workflow + WhatsApp + Management Hierarchy (Executed Post-Commit)
+    try {
+      await StudentAdmissionNotificationService.sendStudentAdmissionAndCredentialsNotification({
+        studentName: input.applicantName.trim(),
+        studentEmail: cleanEmail,
+        studentPhone: cleanPhone,
+        studentId: result.studentProfile.studentId,
+        admissionNumber: result.application.applicationNumber,
+        courseTitle: isUniversity ? `${course.title} (Dr. Preeti Global University)` : course.title,
+        specialization: univSpec || course.specialization,
+        providerName: isUniversity ? (univName || "Dr. Preeti Global University") : "SoftLab Global",
+        temporaryPassword: tempPassword,
+        loginEmail: cleanEmail,
+        counselorName: `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.email,
+        counselorPhone: input.applicantPhone,
+        createdById: user.id,
+        leadId,
+      });
+    } catch (e) {
+      console.error("[StudentAdmissionNotification Error]", e);
+    }
+
+    if (paidPaise > 0 && result.receiptNumber) {
+      EmailService.sendFeeReceipt({
+        to: cleanEmail,
+        studentName: input.applicantName.trim(),
+        studentId: result.studentProfile.studentId,
+        receiptNumber: result.receiptNumber,
+        amountPaidPaise: paidPaise,
+        pendingAmountPaise: pendingPaise,
+        paymentMethod: input.paymentMethod || "CASH",
+        courseName: isUniversity ? `${course.title} (Dr. Preeti Global University)` : course.title,
+      }).catch((e) => console.error("[Fee Receipt Email Error]", e));
+    }
 
     // 10. Automatically Broadcast to WhatsApp Sales Group & Team
     let salesGroupBroadcast: any = null;
@@ -1537,8 +1537,9 @@ export class CrmApplicationService {
     const slgKitFee = parsedTerms.slgKitFee || 0;
     const gstAmount = parsedTerms.gstAmount || 0;
     const finalFee = Math.max(0, totalCourseFee - discountPaise + globalCertFee + slgKitFee + gstAmount);
-    const paidPaise = input.approvedDownPayment !== undefined
-      ? Math.floor(input.approvedDownPayment)
+    const downPaymentOverride = (input as { approvedDownPayment?: number }).approvedDownPayment;
+    const paidPaise = downPaymentOverride !== undefined
+      ? Math.floor(downPaymentOverride)
       : (parsedTerms.paidAmount || 0);
     const pendingPaise = Math.max(0, finalFee - paidPaise);
     const paymentMethod: PaymentMethod = (parsedTerms.paymentMethod as PaymentMethod) || PaymentMethod.CASH;
