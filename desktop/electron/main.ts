@@ -24,7 +24,7 @@ if (!gotTheLock) {
   const isDev = process.env.NODE_ENV === "development" || !app.isPackaged;
   const defaultBackendUrl =
     process.env.BACKEND_URL ||
-    (isDev ? "http://localhost:3000" : "https://www.softlabglobal.com");
+    (isDev ? "http://localhost:3000" : "https://softlabglobal.com");
 
   authService = new AuthService(defaultBackendUrl);
 

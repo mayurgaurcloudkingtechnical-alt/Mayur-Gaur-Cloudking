@@ -11,7 +11,9 @@
     "build:main": "tsc -p tsconfig.node.json",
     "build": "npm run build:renderer && npm run build:main",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
-    "package:win": "npm run build && electron-builder --win --x64"
+    "package:win": "npm run build && electron-builder --win --x64",
+    "package:linux": "npm run build && electron-builder --linux AppImage deb --x64",
+    "package:mac": "npm run build && electron-builder --mac zip dmg --x64 --arm64"
   },
   "dependencies": {
     "clsx": "^2.1.1",

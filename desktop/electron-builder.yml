@@ -1,6 +1,6 @@
 appId: com.softlabglobal.lms
 productName: SoftLab Global LMS
-copyright: "Copyright © 2026 SoftLab Global"
+copyright: "Copyright © 2026 SoftLab Global Technologies Pvt Ltd"
 
 directories:
   output: release
@@ -23,3 +23,29 @@ nsis:
   createDesktopShortcut: true
   createStartMenuShortcut: true
   shortcutName: "SoftLab Global LMS"
+
+linux:
+  category: Office
+  synopsis: "SoftLab Global LMS & SLG Call Intelligence Desktop Client"
+  maintainer: "SoftLab Global Technologies Pvt Ltd <support@softlabglobal.in>"
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+
+mac:
+  category: public.app-category.business
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  target:
+    - target: zip
+      arch:
+        - x64
+        - arm64
+    - target: dmg
+      arch:
+        - x64
+        - arm64

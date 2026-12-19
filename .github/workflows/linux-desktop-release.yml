@@ -1,0 +1,74 @@
+name: Linux Desktop Release (DEB & AppImage)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "desktop-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build-linux:
+    name: Build Electron Linux Packages (x64)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Install Linux packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            dpkg fakeroot rpm libfuse2
+
+      - name: Install desktop dependencies
+        run: npm ci
+
+      - name: Typecheck desktop application
+        run: npm run typecheck
+
+      - name: Build Electron renderer and main process
+        run: npm run build
+
+      - name: Package DEB and AppImage
+        run: npm run package:linux
+
+      - name: Stage standardized release artifacts and checksums
+        working-directory: .
+        run: |
+          mkdir -p release/linux
+          cp desktop/release/*.deb release/linux/SOFTLAB-GLOBAL.deb
+          cp desktop/release/*.AppImage release/linux/SOFTLAB-GLOBAL.AppImage
+          chmod +x release/linux/SOFTLAB-GLOBAL.AppImage
+          cd release/linux
+          sha256sum SOFTLAB-GLOBAL.deb SOFTLAB-GLOBAL.AppImage > SHA256SUMS.txt
+          ls -lh
+          cat SHA256SUMS.txt
+
+      - name: Verify DEB package metadata
+        working-directory: .
+        run: dpkg-deb --info release/linux/SOFTLAB-GLOBAL.deb
+
+      - name: Upload Linux release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: softlab-global-linux-packages
+          path: |
+            release/linux/SOFTLAB-GLOBAL.deb
+            release/linux/SOFTLAB-GLOBAL.AppImage
+            release/linux/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
