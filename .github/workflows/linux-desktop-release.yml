@@ -12,7 +12,7 @@ permissions:
 jobs:
   build-linux:
     name: Build Electron Linux Packages (x64)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     defaults:
       run:
         working-directory: desktop
@@ -32,7 +32,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            dpkg fakeroot rpm libfuse2
+            dpkg fakeroot rpm libfuse2 imagemagick
+
+      - name: Convert desktop icon to real 512x512 PNG
+        run: |
+          file build/icon.png
+          convert build/icon.png -background transparent -gravity center -resize 512x512 -extent 512x512 PNG32:build/icon.png
+          file build/icon.png
 
       - name: Install desktop dependencies
         run: npm ci
